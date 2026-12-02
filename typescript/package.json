@@ -1,0 +1,65 @@
+{
+  "name": "strands-kosa8",
+  "version": "0.1.0",
+  "description": "kosa8 Cloud microVM sandboxes for Strands Agents (TypeScript)",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "test": "vitest run test/sandbox.test.ts",
+    "test:live": "vitest run test/live.test.ts",
+    "type-check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "prepack": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "strands",
+    "strands-agents",
+    "agents",
+    "sandbox",
+    "kosa8",
+    "microvm"
+  ],
+  "author": "kosa8",
+  "license": "MIT",
+  "homepage": "https://kosa8.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kosa8ai/strands-kosa8.git",
+    "directory": "typescript"
+  },
+  "bugs": {
+    "url": "https://github.com/kosa8ai/strands-kosa8/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@kosa8/sdk": "^0.11.1"
+  },
+  "peerDependencies": {
+    "@strands-agents/sdk": ">=1.27.0 <2.0.0"
+  },
+  "devDependencies": {
+    "@strands-agents/sdk": "1.27.0",
+    "@types/node": "^22.15.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "zod": "^4.1.12"
+  }
+}

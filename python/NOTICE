@@ -1,0 +1,4 @@
+The MIT License in LICENSE covers the source code in this repository, the kosa8
+Strands Agents integration (strands-kosa8, Python and TypeScript), only. It does not cover
+kosa8 itself (the kosa8 CLI, the kosa8d daemon or any other kosa8 software), which is
+licensed separately.

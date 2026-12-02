@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "strands-kosa8"
+version = "0.1.0"
+description = "kosa8 Cloud microVM sandboxes for Strands Agents"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "kosa8" }]
+requires-python = ">=3.10,<4.0"
+keywords = ["strands", "strands-agents", "agents", "sandbox", "kosa8", "microvm"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    # The Sandbox interface with cancel_signal and SandboxPathNotFoundError shipped in 1.66; tested on 1.68.
+    "strands-agents>=1.66.0,<2",
+    "kosa8>=0.12.0,<1",
+]
+
+[project.urls]
+Homepage = "https://kosa8.com"
+Documentation = "https://github.com/kosa8ai/strands-kosa8#readme"
+Repository = "https://github.com/kosa8ai/strands-kosa8"
+Issues = "https://github.com/kosa8ai/strands-kosa8/issues"
+
+[dependency-groups]
+test = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["strands_kosa8"]
+
+[tool.hatch.build.targets.sdist]
+include = ["strands_kosa8", "tests", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["kosa8_live: runs against kosa8 Cloud (needs KOSA8_API_KEY)"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "ASYNC", "RUF100"]
+ignore = ["ASYNC109"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ASYNC230", "ASYNC240"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = false
+ignore_missing_imports = true
+files = ["strands_kosa8"]
