@@ -18,7 +18,7 @@ npm install strands-kosa8          # TypeScript
 
 ## Configuration
 
-Set `KOSA8_API_KEY` to a kosa8 Cloud API key from [app.kosa8.com](https://app.kosa8.com) (or run `kosa8 login`). kosa8 has a free Starter plan, no card needed: [kosa8.com/pricing](https://kosa8.com/pricing/).
+Set `KOSA8_API_KEY` to a kosa8 Cloud API key from [app.kosa8.com](https://app.kosa8.com) (or run `kosa8 login`). kosa8 Cloud needs a paid plan: pick one at [kosa8.com/pricing](https://kosa8.com/pricing/).
 
 ```bash
 export KOSA8_API_KEY=k8c_live_...
